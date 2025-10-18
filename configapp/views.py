@@ -117,6 +117,7 @@ def teacher_group_detail(request, pk):
 
     lessons = Lesson.objects.filter(group=group)
 
+
     context = {
         'group': group,
         'students': students,
@@ -195,6 +196,30 @@ def check_homework(request, pk):
     return render(request, 'teacher/check_homework.html', {'upload': upload})
 
 
+@login_required
+def add_homework(request, lesson_id):
+    lesson = get_object_or_404(Lesson, id=lesson_id)
+
+    if request.method == 'POST':
+        title = request.POST.get('title')
+        description = request.POST.get('description')
+        deadline = request.POST.get('deadline')
+
+        homework = Homework.objects.create(
+            title=title,
+            description=description,
+            deadline=deadline
+        )
+
+        lesson.homework = homework
+        lesson.save()
+
+        messages.success(request, "Uyga vazifa qo‘shildi!")
+        return redirect('teacher_dashboard')
+
+    return render(request, 'teacher/add_homework.html', {'lesson': lesson})
+
+
 
 @login_required
 def attendance_manage(request):
@@ -216,6 +241,7 @@ def resource_add(request):
         course_id = request.POST.get('course')
         file = request.FILES.get('file')
         teacher = get_object_or_404(Teacher, user=request.user)
+
 
         if title and course_id and file:
 
@@ -301,7 +327,7 @@ def homework_upload(request, homework_id):
 @login_required
 def student_invoice(request):
     student = get_object_or_404(Student, user=request.user)
-    payments = getattr(student, 'payments', []).all() if hasattr(student, 'payments') else []
+    payments = Payment.objects.filter(invoice__student=student)
     return render(request, 'student/payments.html', {'payments': payments})
 
 

@@ -162,6 +162,11 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'student_dashboard'
+LOGOUT_REDIRECT_URL = 'login'
+
+
 AUTHENTICATION_BACKENDS = [
     'django.contrib.auth.backends.ModelBackend',  # default
     'configapp.backends.EmailBackend',            # agar custom ishlatyapsan
@@ -186,21 +191,16 @@ ROOT_URLCONF = 'config.urls'
 AUTH_USER_MODEL = 'configapp.User'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
-EMAIL_HOST_USER = 'bsmvzq@gmail.com'
-EMAIL_HOST_PASSWORD = 'qnyw nuoo fmvb kldk'
+EMAIL_HOST_USER = 'lizamm.0101@gmail.com'
+EMAIL_HOST_PASSWORD = 'xjon cwcl onuc jtnm'
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
-
-
 
 STATIC_URL = "/static/"
 STATICFILES_DIRS = [BASE_DIR / "configapp" / "static"]
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
-
-LOGIN_URL = 'login'
-LOGIN_REDIRECT_URL = 'student_dashboard'
-LOGOUT_REDIRECT_URL = 'login'

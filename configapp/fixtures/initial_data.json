@@ -74,8 +74,8 @@
     "model": "configapp.table",
     "pk": 1,
     "fields": {
-      "start_time": "14:00:00",
-      "end_time": "16:00:00",
+      "start_time": "2025-10-16T14:00:00Z",
+      "end_time": "2025-10-16T16:00:00Z",
       "room": 1,
       "type": 1,
       "descriptions": "Django 101 uchun jadval",
@@ -87,7 +87,7 @@
     "model": "configapp.teacher",
     "pk": 1,
     "fields": {
-      "full_name": "Ustoz Alisher",
+      "full_name": "Alibek Roziyev",
       "user": 1,
       "departments": [1],
       "course": [1],
@@ -100,12 +100,12 @@
     "model": "configapp.groupstudent",
     "pk": 1,
     "fields": {
-      "title": "Django 101",
+      "title": "Django 666",
       "course": 1,
       "teacher": [1],
       "table": 1,
       "start_date": "2025-10-10",
-      "end_date": "2026-01-10",
+      "end_time": "2026-01-10",
       "descriptions": "Backend uchun asosiy guruh",
       "created_ed": "2025-10-15",
       "updated_ed": "2025-10-15"
